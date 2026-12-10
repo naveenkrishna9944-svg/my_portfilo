@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17143B"/>
+      <stop offset="1" stop-color="#513D9C"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#C8B6FF"/>
+      <stop offset="1" stop-color="#77D6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="420" fill="url(#bg)"/>
+  <circle cx="816" cy="78" r="198" fill="#A58BFF" opacity=".1"/>
+  <text x="64" y="126" fill="#C3B4FF" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">PRIVATE, LOCAL AI</text>
+  <text x="64" y="190" fill="white" font-family="Arial,sans-serif" font-size="49" font-weight="700">Gemma Notes</text>
+  <text x="64" y="231" fill="#D7D1F2" font-family="Arial,sans-serif" font-size="23">A helpful assistant on your device</text>
+  <rect x="64" y="278" width="156" height="44" rx="22" fill="#372D74"/>
+  <circle cx="89" cy="300" r="7" fill="#9FE3FF"/>
+  <text x="109" y="307" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="700">CHAT + NOTES</text>
+  <rect x="507" y="48" width="385" height="324" rx="24" fill="#F8F7FF"/>
+  <rect x="507" y="48" width="385" height="58" rx="24" fill="#EDE9FF"/>
+  <circle cx="539" cy="77" r="15" fill="url(#glow)"/>
+  <path d="M534 77h10M539 72v10" stroke="#34266D" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="566" y="83" fill="#352C60" font-family="Arial,sans-serif" font-size="16" font-weight="700">Gemma assistant</text>
+  <rect x="536" y="129" width="247" height="61" rx="16" fill="#EEEAFE"/>
+  <text x="556" y="154" fill="#554A7F" font-family="Arial,sans-serif" font-size="14">What should I remember</text>
+  <text x="556" y="175" fill="#554A7F" font-family="Arial,sans-serif" font-size="14">about today's ideas?</text>
+  <rect x="591" y="207" width="271" height="82" rx="16" fill="#E1F7F5"/>
+  <text x="611" y="235" fill="#226B69" font-family="Arial,sans-serif" font-size="14">I can save your notes locally</text>
+  <text x="611" y="257" fill="#226B69" font-family="Arial,sans-serif" font-size="14">and find them whenever you ask.</text>
+  <rect x="536" y="316" width="326" height="32" rx="16" fill="#F0EFF7"/>
+  <circle cx="557" cy="332" r="6" fill="#8C79D6"/>
+  <rect x="575" y="326" width="106" height="12" rx="6" fill="#D2CEE3"/>
+  <circle cx="839" cy="332" r="10" fill="#6E58C6"/>
+  <path d="m835 332 3 3 5-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

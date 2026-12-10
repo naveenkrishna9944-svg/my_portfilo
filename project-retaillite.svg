@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F1E8"/>
+      <stop offset="1" stop-color="#D9F0E7"/>
+    </linearGradient>
+    <linearGradient id="shop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#16866B"/>
+      <stop offset="1" stop-color="#35B891"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="420" fill="url(#bg)"/>
+  <circle cx="140" cy="50" r="180" fill="#fff" opacity=".38"/>
+  <text x="64" y="126" fill="#27816B" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">SIMPLE SHOP MANAGEMENT</text>
+  <text x="64" y="190" fill="#173E35" font-family="Arial,sans-serif" font-size="54" font-weight="700">RetailLite</text>
+  <text x="64" y="231" fill="#55776E" font-family="Arial,sans-serif" font-size="23">Products, stock and daily sales</text>
+  <rect x="64" y="278" width="156" height="44" rx="22" fill="#D1E9DD"/>
+  <circle cx="89" cy="300" r="7" fill="#16866B"/>
+  <text x="109" y="307" fill="#216451" font-family="Arial,sans-serif" font-size="16" font-weight="700">POINT OF SALE</text>
+  <rect x="501" y="51" width="391" height="317" rx="24" fill="#FFFFFF"/>
+  <rect x="501" y="51" width="391" height="57" rx="24" fill="#F4F7F5"/>
+  <rect x="528" y="72" width="125" height="14" rx="7" fill="#C9DAD3"/>
+  <rect x="528" y="128" width="210" height="209" rx="16" fill="#F7FAF8"/>
+  <text x="548" y="158" fill="#59766C" font-family="Arial,sans-serif" font-size="14" font-weight="700">QUICK SALE</text>
+  <rect x="548" y="177" width="169" height="42" rx="10" fill="#FFFFFF"/>
+  <circle cx="571" cy="198" r="11" fill="#F2D18C"/>
+  <rect x="590" y="191" width="87" height="12" rx="6" fill="#D6E3DD"/>
+  <rect x="548" y="230" width="169" height="42" rx="10" fill="#FFFFFF"/>
+  <circle cx="571" cy="251" r="11" fill="#9AD8BD"/>
+  <rect x="590" y="244" width="87" height="12" rx="6" fill="#D6E3DD"/>
+  <rect x="548" y="284" width="169" height="34" rx="17" fill="url(#shop)"/>
+  <text x="592" y="306" fill="white" font-family="Arial,sans-serif" font-size="13" font-weight="700">CHECK OUT</text>
+  <rect x="756" y="128" width="110" height="91" rx="15" fill="#E8F7F0"/>
+  <text x="773" y="157" fill="#5D8174" font-family="Arial,sans-serif" font-size="12">TODAY</text>
+  <text x="773" y="190" fill="#176B55" font-family="Arial,sans-serif" font-size="24" font-weight="700">$1,240</text>
+  <rect x="756" y="232" width="110" height="105" rx="15" fill="#F8F4E9"/>
+  <text x="773" y="261" fill="#8A7955" font-family="Arial,sans-serif" font-size="12">PRODUCTS</text>
+  <text x="773" y="294" fill="#6D5931" font-family="Arial,sans-serif" font-size="24" font-weight="700">248</text>
+  <path d="M773 316h72" stroke="#DACDAE" stroke-width="6" stroke-linecap="round"/>
+</svg>
