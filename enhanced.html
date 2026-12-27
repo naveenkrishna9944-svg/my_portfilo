@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
         :root {
             --bg: #f4f6fb;
@@ -554,7 +555,7 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2 class="section-title">Let's build something <span class="grad">extraordinary.</span></h2>
-                    <p class="lead-on-dark">Choose the kind of help you need. The form prepares a message you can send, and keeps a copy in this browser.</p>
+                    <p class="lead-on-dark">Choose the kind of help you need. Send it directly by email and keep a copy in this browser.</p>
                     <p id="email-line" class="email-line" hidden>
                         <a id="email-link" href=""></a>
                         <button id="copy-email" class="btn btn-secondary btn-small" type="button">Copy email</button>
@@ -599,10 +600,10 @@
                                 <p id="message-error" class="error"></p>
                             </label>
                         </div>
-                        <p id="send-help" class="hint">Copies a ready-to-send message and saves it in this browser. Nothing is emailed automatically.</p>
+                        <p id="send-help" class="hint">Send this message directly to Naveen's email.</p>
                         <p id="draft-status" class="hint" aria-live="polite"></p>
                         <div class="form-actions" style="margin-top: 0.6rem;">
-                            <button id="send-btn" class="btn btn-accent" type="submit">Copy message</button>
+                            <button id="send-btn" class="btn btn-accent" type="submit">Send message</button>
                         </div>
                     </form>
                     <div id="form-success" class="success-box" hidden>
@@ -666,14 +667,19 @@
 
     <script>
         (() => {
-            // Add your email and profile links here. An email turns the form into a real mailto link.
+            // Profile and contact details.
             const PROFILE = {
                 name: 'Naveen',
-                email: '',
+                email: 'naveenkrishna9944@gmail.com',
                 socials: [
                     { label: 'GitHub', href: 'https://github.com/naveenkrishna9944-svg', icon: 'fa-brands fa-github' }
                     // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-name', icon: 'fa-brands fa-linkedin' }
                 ]
+            };
+            const EMAILJS_CONFIG = {
+                publicKey: 'NhtAkLNN6QYPGd7LX',
+                serviceId: 'service_gp7e5qi',
+                templateId: 'template_jwjsjmt'
             };
 
             const WORDS = ['clean interfaces', 'reliable APIs', 'thoughtful products'];
@@ -1466,7 +1472,7 @@
                 serviceGrid.hidden = true;
                 document.getElementById('project-chip').hidden = true;
                 if (emailReady) {
-                    successText.textContent = 'Saved in this browser. Your email app should open with the message filled in.';
+                    successText.textContent = 'Your message was sent directly to Naveen.';
                 } else if (copied) {
                     successText.textContent = 'Copied and saved in this browser. Paste it into an email or chat to send it.';
                 } else {
@@ -1581,8 +1587,11 @@
                     line.hidden = false;
                     link.href = `mailto:${PROFILE.email}`;
                     link.textContent = PROFILE.email;
-                    sendBtn.textContent = 'Open email app';
-                    sendHelp.textContent = 'Opens your email app with this message. A copy also stays in this browser.';
+                    sendBtn.textContent = 'Send message';
+                    sendHelp.textContent = "Send this message directly to Naveen's email.";
+                }
+                if (window.emailjs) {
+                    emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
                 }
                 initFromUrl();
                 const draft = readDraft();
@@ -1790,14 +1799,36 @@
                     storageDel(DRAFT_KEY);
                     draftStatus.textContent = '';
                     renderNotes();
-                    const copied = await copyText(formatNote(note));
-                    showSuccess(note, copied);
-                    if (emailReady) {
-                        const subject = encodeURIComponent(`Project inquiry from ${note.name}`);
-                        const body = encodeURIComponent(formatNote(note));
-                        window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-                    } else {
-                        toast(copied ? 'Message copied' : 'Saved on this browser');
+                    sendBtn.disabled = true;
+                    sendBtn.textContent = 'Sending...';
+                    try {
+                        if (!window.emailjs) throw new Error('Email service unavailable');
+                        await emailjs.send(
+                            EMAILJS_CONFIG.serviceId,
+                            EMAILJS_CONFIG.templateId,
+                            {
+                                from_name: note.name,
+                                from_email: note.email,
+                                reply_to: note.email,
+                                to_email: PROFILE.email,
+                                name: note.name,
+                                email: note.email,
+                                title: `Project inquiry from ${note.name}`,
+                                service: note.serviceLabel,
+                                budget: note.budget,
+                                project: note.projectRef || 'No project selected',
+                                message: note.message,
+                                full_message: formatNote(note)
+                            }
+                        );
+                        showSuccess(note, true);
+                        toast('Message sent');
+                    } catch (error) {
+                        console.error('EmailJS send failed:', error);
+                        toast('Could not send. Please try again.');
+                    } finally {
+                        sendBtn.disabled = false;
+                        sendBtn.textContent = 'Send message';
                     }
                 });
                 document.getElementById('copy-again').addEventListener('click', async () => {
