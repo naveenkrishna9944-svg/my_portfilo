@@ -611,6 +611,9 @@
                         <p id="success-text"></p>
                         <pre id="success-body"></pre>
                         <div class="actions">
+                            <a id="open-email-app" class="btn btn-accent" href="" hidden>Open email app</a>
+                            <a id="open-gmail" class="btn btn-accent" href="" target="_blank" rel="noopener noreferrer" hidden>Send with Gmail</a>
+                            <a id="open-outlook" class="btn btn-secondary" href="" target="_blank" rel="noopener noreferrer" hidden>Send with Outlook</a>
                             <button id="copy-again" class="btn btn-accent" type="button">Copy again</button>
                             <button id="write-another" class="btn btn-secondary" type="button">Write another</button>
                         </div>
@@ -1471,6 +1474,13 @@
                 successBox.hidden = false;
                 serviceGrid.hidden = true;
                 document.getElementById('project-chip').hidden = true;
+                const openEmail = document.getElementById('open-email-app');
+                openEmail.hidden = true;
+                openEmail.removeAttribute('href');
+                document.getElementById('open-gmail').hidden = true;
+                document.getElementById('open-gmail').removeAttribute('href');
+                document.getElementById('open-outlook').hidden = true;
+                document.getElementById('open-outlook').removeAttribute('href');
                 if (emailReady) {
                     successText.textContent = 'Your message was sent directly to Naveen.';
                 } else if (copied) {
@@ -1481,10 +1491,39 @@
                 successBody.textContent = formatNote(note);
             }
 
+            function showEmailFallback(note) {
+                lastNote = note;
+                form.hidden = true;
+                successBox.hidden = false;
+                serviceGrid.hidden = true;
+                document.getElementById('project-chip').hidden = true;
+                successText.textContent = 'Choose a way to send this message to Naveen.';
+                successBody.textContent = formatNote(note);
+                const openEmail = document.getElementById('open-email-app');
+                const openGmail = document.getElementById('open-gmail');
+                const openOutlook = document.getElementById('open-outlook');
+                const subject = encodeURIComponent(`Project inquiry from ${note.name}`);
+                const body = encodeURIComponent(formatNote(note));
+                openEmail.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+                openEmail.hidden = false;
+                openGmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${subject}&body=${body}`;
+                openGmail.hidden = false;
+                openOutlook.href = `https://outlook.live.com/mail/deeplink/compose?to=${encodeURIComponent(PROFILE.email)}&subject=${subject}&body=${body}`;
+                openOutlook.hidden = false;
+                window.location.assign(openGmail.href);
+            }
+
             function resetForm() {
                 lastNote = null;
                 form.hidden = false;
                 successBox.hidden = true;
+                const openEmail = document.getElementById('open-email-app');
+                openEmail.hidden = true;
+                openEmail.removeAttribute('href');
+                document.getElementById('open-gmail').hidden = true;
+                document.getElementById('open-gmail').removeAttribute('href');
+                document.getElementById('open-outlook').hidden = true;
+                document.getElementById('open-outlook').removeAttribute('href');
                 serviceGrid.hidden = false;
                 nameEl.value = '';
                 emailEl.value = '';
@@ -1796,40 +1835,15 @@
                     const notes = readNotes();
                     notes.unshift(note);
                     storageSet(NOTES_KEY, JSON.stringify(notes.slice(0, 15)));
-                    storageDel(DRAFT_KEY);
-                    draftStatus.textContent = '';
                     renderNotes();
                     sendBtn.disabled = true;
                     sendBtn.textContent = 'Sending...';
-                    try {
-                        if (!window.emailjs) throw new Error('Email service unavailable');
-                        await emailjs.send(
-                            EMAILJS_CONFIG.serviceId,
-                            EMAILJS_CONFIG.templateId,
-                            {
-                                from_name: note.name,
-                                from_email: note.email,
-                                reply_to: note.email,
-                                to_email: PROFILE.email,
-                                name: note.name,
-                                email: note.email,
-                                title: `Project inquiry from ${note.name}`,
-                                service: note.serviceLabel,
-                                budget: note.budget,
-                                project: note.projectRef || 'No project selected',
-                                message: note.message,
-                                full_message: formatNote(note)
-                            }
-                        );
-                        showSuccess(note, true);
-                        toast('Message sent');
-                    } catch (error) {
-                        console.error('EmailJS send failed:', error);
-                        toast('Could not send. Please try again.');
-                    } finally {
-                        sendBtn.disabled = false;
-                        sendBtn.textContent = 'Send message';
-                    }
+                    saveDraft();
+                    draftStatus.textContent = 'Draft kept so you can try again';
+                    showEmailFallback(note);
+                    toast('Choose an email service to send');
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = 'Send message';
                 });
                 document.getElementById('copy-again').addEventListener('click', async () => {
                     if (!lastNote) return;
